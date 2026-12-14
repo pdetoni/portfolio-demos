@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel de Pedidos e Estoque — demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2333;--mut:#6b7488;--line:#e3e7f1;--brand:#3b5bdb;--brand-d:#2f49b0;--ok:#2f9e44;--warn:#f08c00;--bad:#e03131}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--mut:#6b7488;--line:#e3e7f1;--brand:#3b5bdb;--brand-d:#2f49b0;--ok:#2f9e44;--warn:#f08c00;--bad:#e03131}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink);min-height:100vh}
 button,input,select{font:inherit}
 .demo{background:#1c2333;color:#bac8ff;font-size:.75rem;text-align:center;padding:5px}
 .app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 26px)}
@@ -67,16 +69,44 @@ label input,label select{width:100%;padding:9px 11px;border:1px solid var(--line
 .empty{text-align:center;color:var(--mut);padding:26px}
 .view{display:none}.view.on{display:block}
 @media(max-width:860px){.app{grid-template-columns:1fr}aside{flex-direction:row;overflow-x:auto;padding:10px;border:0;border-bottom:1px solid var(--line)}aside h1,aside .sp,aside .sm{display:none}.cols{grid-template-columns:1fr}main{padding:14px}}
+svg.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em;flex:none}
+.brand{display:flex;align-items:center;gap:10px;margin:0 8px 22px;font-weight:700;font-size:1rem;color:var(--ink)}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4c6ef5,#3b5bdb);color:#fff;display:grid;place-items:center;font-style:normal}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:.7rem}
+.kpi{display:flex;gap:14px;align-items:flex-start}
+.kpi .ico{width:40px;height:40px;border-radius:11px;background:#edf2ff;color:var(--brand);display:grid;place-items:center;flex:none}
+.kpi .ico.g{background:#ebfbee;color:#2b8a3e}.kpi .ico.o{background:#fff4e6;color:#d9480f}.kpi .ico.r{background:#fff0f0;color:var(--bad)}
+.kpi b{font-size:1.45rem;letter-spacing:-.02em}
+.chart{position:relative;height:210px}
+.chart svg{width:100%;height:100%;overflow:visible}
+.chart .tip{position:absolute;background:#1c2333;color:#fff;font-size:.75rem;padding:5px 9px;border-radius:7px;pointer-events:none;transform:translate(-50%,-120%);opacity:0;transition:.15s;white-space:nowrap}
+.rank{display:flex;align-items:center;gap:10px}.rank span.n{width:22px;height:22px;border-radius:7px;background:#edf2ff;color:var(--brand);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.meter{height:6px;background:#edf0f7;border-radius:9px;margin-top:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--brand);border-radius:9px}
+.btn svg.i{margin-right:4px}
+th svg{opacity:.4}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2Z"/><path d="M9 8h6M9 12h6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.700 3.900a2 2 0 0 0-3.400 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.500a3.500 3.500 0 0 0 0 7h5a3.500 3.500 0 0 1 0 7H6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+</defs></svg>
 <div class="demo">Projeto de demonstração — dados fictícios salvos apenas neste navegador</div>
 <div class="app">
 <aside>
-  <h1>🛒 Mercado Central</h1>
-  <button class="tab on" data-v="dash">📊 Dashboard</button>
-  <button class="tab" data-v="ped">🧾 Pedidos <span class="badge" id="bNovos" hidden></span></button>
-  <button class="tab" data-v="est">📦 Estoque <span class="badge" id="bBaixo" hidden></span></button>
+  <div class="brand"><i><svg class="i"><use href="#i-store"/></svg></i><div>Mercado Central<small>Gestão de loja</small></div></div>
+  <button class="tab on" data-v="dash"><svg class="i"><use href="#i-chart"/></svg> Dashboard</button>
+  <button class="tab" data-v="ped"><svg class="i"><use href="#i-receipt"/></svg> Pedidos <span class="badge" id="bNovos" hidden></span></button>
+  <button class="tab" data-v="est"><svg class="i"><use href="#i-box"/></svg> Estoque <span class="badge" id="bBaixo" hidden></span></button>
   <div class="sp"></div>
   <button class="btn g s" id="reset">Restaurar dados de exemplo</button>
   <div class="sm" style="margin-top:8px">Dados salvos no navegador (localStorage).</div>
@@ -88,22 +118,22 @@ label input,label select{width:100%;padding:9px 11px;border:1px solid var(--line
   <div class="top"><h2>Visão geral</h2><span style="color:var(--mut)" id="hoje"></span></div>
   <div class="kpis" id="kpis"></div>
   <div class="cols">
-    <div class="panel"><h3>Faturamento — últimos 7 dias</h3><div class="bars" id="bars"></div></div>
+    <div class="panel"><h3>Faturamento — últimos 7 dias</h3><div class="chart" id="chart"></div></div>
     <div class="panel"><h3>Produtos mais vendidos</h3><div id="top"></div></div>
   </div>
-  <div class="panel" style="margin-top:14px"><h3>⚠️ Estoque baixo</h3><div id="baixo"></div></div>
+  <div class="panel" style="margin-top:14px"><h3>Atenção ao estoque</h3><div id="baixo"></div></div>
 </section>
 
 <!-- PEDIDOS -->
 <section class="view" id="v-ped">
-  <div class="top"><h2>Pedidos</h2><div><button class="btn g" id="expP">Exportar CSV</button> <button class="btn" id="novoP">+ Novo pedido</button></div></div>
+  <div class="top"><h2>Pedidos</h2><div><button class="btn g" id="expP"><svg class="i"><use href="#i-down"/></svg>Exportar CSV</button> <button class="btn" id="novoP"><svg class="i"><use href="#i-plus"/></svg>Novo pedido</button></div></div>
   <div class="tools"><input id="qP" type="search" placeholder="Buscar por cliente ou nº…"><select id="fP"><option value="">Todos os status</option><option>Novo</option><option>Preparando</option><option>Entregue</option><option>Cancelado</option></select></div>
   <div class="tbl"><table><thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Itens</th><th class="r">Total</th><th>Status</th><th></th></tr></thead><tbody id="tP"></tbody></table></div>
 </section>
 
 <!-- ESTOQUE -->
 <section class="view" id="v-est">
-  <div class="top"><h2>Estoque</h2><div><button class="btn g" id="expE">Exportar CSV</button> <button class="btn" id="novoE">+ Novo produto</button></div></div>
+  <div class="top"><h2>Estoque</h2><div><button class="btn g" id="expE"><svg class="i"><use href="#i-down"/></svg>Exportar CSV</button> <button class="btn" id="novoE"><svg class="i"><use href="#i-plus"/></svg>Novo produto</button></div></div>
   <div class="tools"><input id="qE" type="search" placeholder="Buscar produto ou SKU…"><select id="fE"><option value="">Toda situação</option><option value="ok">Normal</option><option value="low">Baixo</option><option value="out">Zerado</option></select></div>
   <div class="tbl"><table><thead><tr><th data-s="sku">SKU</th><th data-s="nome">Produto</th><th data-s="cat">Categoria</th><th class="r" data-s="qtd">Qtd.</th><th class="r" data-s="min">Mín.</th><th class="r" data-s="preco">Preço</th><th>Situação</th><th></th></tr></thead><tbody id="tE"></tbody></table></div>
   <p style="color:var(--mut);font-size:.8rem;margin-top:8px">Clique no título da coluna para ordenar.</p>
@@ -181,21 +211,31 @@ function dash(){
   const abertos=S.ped.filter(p=>p.status=="Novo"||p.status=="Preparando").length;
   const baixos=S.prods.filter(p=>sit(p)!="ok");
   const vEst=S.prods.reduce((s,p)=>s+p.qtd*p.preco,0);
-  $("kpis").innerHTML=`<div class="kpi"><small>Faturamento hoje</small><b>${brl(fatHoje)}</b></div>
-   <div class="kpi"><small>Faturamento 7 dias</small><b>${brl(fat7)}</b></div>
-   <div class="kpi"><small>Ticket médio</small><b>${brl(val.length?fat7/val.length:0)}</b></div>
-   <div class="kpi"><small>Pedidos em aberto</small><b>${abertos}</b></div>
-   <div class="kpi ${baixos.length?"al":""}"><small>Itens com estoque baixo</small><b>${baixos.length}</b></div>
-   <div class="kpi"><small>Valor em estoque</small><b>${brl(vEst)}</b></div>`;
+  $("kpis").innerHTML=[["dollar","","Faturamento hoje",brl(fatHoje)],["trend","g","Faturamento 7 dias",brl(fat7)],["cash","","Ticket médio",brl(val.length?fat7/val.length:0)],["clock","o","Pedidos em aberto",abertos],["alert",baixos.length?"r":"g","Itens com estoque baixo",baixos.length],["box","","Valor em estoque",brl(vEst)]]
+   .map(k=>`<div class="kpi"><div class="ico ${k[1]}"><svg class="i"><use href="#i-${k[0]}"/></svg></div><div><small>${k[2]}</small><b>${k[3]}</b></div></div>`).join("");
   const dias=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return{k:d.toDateString(),l:d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}});
   const vals=dias.map(d=>val.filter(p=>new Date(p.data).toDateString()==d.k).reduce((s,p)=>s+totalPed(p),0));
-  const mx=Math.max(...vals,1);
-  $("bars").innerHTML=dias.map((d,i)=>`<div><b>${vals[i]?Math.round(vals[i]):""}</b><i style="height:${vals[i]/mx*85}%" title="${brl(vals[i])}"></i><span>${d.l}</span></div>`).join("");
+  drawChart(dias,vals);
   const cont={};val.forEach(p=>p.itens.forEach(i=>cont[i.pid]=(cont[i.pid]||0)+i.qtd));
   const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  $("top").innerHTML=top.length?top.map(([id,q],i)=>`<div class="li"><span>${i+1}. ${esc(prod(id).nome)}</span><b>${q} un.</b></div>`).join(""):'<div class="empty">Sem vendas ainda.</div>';
-  $("baixo").innerHTML=baixos.length?baixos.map(p=>`<div class="li"><span>${esc(p.nome)} <span class="pill p-${sit(p)}">${sit(p)=="out"?"Zerado":"Baixo"}</span></span><span>${p.qtd} / mín. ${p.min} <button class="btn s" data-ent="${p.id}">+ Entrada</button></span></div>`).join(""):'<div class="empty">Tudo certo com o estoque 👍</div>';
+  const tmx=top.length?top[0][1]:1;
+  $("top").innerHTML=top.length?top.map(([id,q],i)=>`<div class="li" style="display:block"><div class="rank"><span class="n">${i+1}</span><span style="flex:1">${esc(prod(id).nome)}</span><b>${q} un.</b></div><div class="meter"><i style="width:${q/tmx*100}%"></i></div></div>`).join(""):'<div class="empty">Sem vendas ainda.</div>';
+  $("baixo").innerHTML=baixos.length?baixos.map(p=>`<div class="li"><span>${esc(p.nome)} <span class="pill p-${sit(p)}">${sit(p)=="out"?"Zerado":"Baixo"}</span></span><span>${p.qtd} / mín. ${p.min} <button class="btn s" data-ent="${p.id}">Repor</button></span></div>`).join(""):'<div class="empty">Todos os produtos estão com estoque adequado.</div>';
   $("baixo").querySelectorAll("[data-ent]").forEach(b=>b.onclick=()=>entrada(+b.dataset.ent));
+}
+
+function drawChart(dias,vals){
+  const W=600,H=200,pl=8,pr=8,pt=14,pb=26,mx=Math.max(...vals,1)*1.15;
+  const x=i=>pl+i*(W-pl-pr)/(vals.length-1),y=v=>pt+(1-v/mx)*(H-pt-pb);
+  const pts=vals.map((v,i)=>[x(i),y(v)]);
+  const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+  const area=line+` L${x(vals.length-1)},${H-pb} L${x(0)},${H-pb} Z`;
+  const grid=[0,.5,1].map(g=>`<line x1="${pl}" x2="${W-pr}" y1="${(pt+g*(H-pt-pb)).toFixed(1)}" y2="${(pt+g*(H-pt-pb)).toFixed(1)}" stroke="#e8ebf3" stroke-dasharray="3 4"/>`).join("");
+  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5bdb" stop-opacity=".25"/><stop offset="1" stop-color="#3b5bdb" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#3b5bdb" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>${dias.map((d,i)=>`<text x="${x(i)}" y="${H-6}" font-size="11" fill="#6b7488" text-anchor="middle">${d.l}</text>`).join("")}</svg><div class="tip" id="tip"></div>`;
+  const svg=$("chart").querySelector("svg");
+  pts.forEach((p,i)=>{const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",5);c.setAttribute("fill","#fff");c.setAttribute("stroke","#3b5bdb");c.setAttribute("stroke-width",2.5);c.setAttribute("vector-effect","non-scaling-stroke");c.style.cursor="pointer";
+    c.onmouseenter=()=>{const t=$("tip");t.textContent=dias[i].l+": "+brl(vals[i]);t.style.left=(p[0]/W*100)+"%";t.style.top=(p[1]/H*100)+"%";t.style.opacity=1};
+    c.onmouseleave=()=>$("tip").style.opacity=0;svg.append(c)});
 }
 
 // ===== pedidos =====
@@ -217,7 +257,7 @@ $("qP").oninput=pedidos;$("fP").onchange=pedidos;
 
 // novo pedido
 function itemRow(sel,q){const r=document.createElement("div");r.className="itrow";
-  r.innerHTML=`<select>${S.prods.map(p=>`<option value="${p.id}" ${p.id==sel?"selected":""} ${p.qtd<=0?"disabled":""}>${esc(p.nome)} — ${brl(p.preco)} (${p.qtd} em estoque)</option>`).join("")}</select><input type="number" min="1" value="${q||1}"><button title="Remover">✕</button>`;
+  r.innerHTML=`<select>${S.prods.map(p=>`<option value="${p.id}" ${p.id==sel?"selected":""} ${p.qtd<=0?"disabled":""}>${esc(p.nome)} — ${brl(p.preco)} (${p.qtd} em estoque)</option>`).join("")}</select><input type="number" min="1" value="${q||1}"><button title="Remover">×</button>`;
   r.querySelector("button").onclick=()=>{r.remove();tp()};r.querySelector("select").onchange=tp;r.querySelector("input").oninput=tp;$("pItens").append(r)}
 function lerItens(){return [...$("pItens").children].map(r=>({pid:+r.querySelector("select").value,qtd:Math.floor(+r.querySelector("input").value)}))}
 function tp(){$("pTot").textContent="Total: "+brl(lerItens().reduce((s,i)=>s+(prod(i.pid)?.preco||0)*(i.qtd||0),0))}

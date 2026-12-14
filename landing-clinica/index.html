@@ -5,177 +5,228 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clínica Aura — Estética e Bem-estar (demo)</title>
 <meta name="description" content="Tratamentos faciais e corporais com avaliação gratuita. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--rose:#b5547a;--rose-d:#8c3a5c;--sand:#fbf3ee;--ink:#2d2230;--mut:#6f6073;--line:#ecdde3}
+:root{--cream:#f7f2ec;--paper:#fffdfa;--ink:#2a2622;--mut:#6f665e;--line:#e6ddd2;--clay:#a8654a;--clay-d:#874d37;--sage:#6b7a63;--sage-l:#e8ece3}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fff;line-height:1.55}
-button,input,select,nav,.btn,small,.sans{font-family:system-ui,Segoe UI,Roboto,sans-serif}
-.demo{background:var(--ink);color:#f3d9e4;font:.75rem system-ui;text-align:center;padding:5px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;position:sticky;top:0;background:#fffe;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
-nav b{font-size:1.4rem;color:var(--rose-d)}
-nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:.95rem}
-nav a.act{color:var(--rose-d);font-weight:700}
-.btn{display:inline-block;background:var(--rose);color:#fff;padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:.2s}
-.btn:hover{background:var(--rose-d);transform:translateY(-1px)}
-.btn.o{background:transparent;color:var(--rose-d);border:2px solid var(--rose)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 5vw;background:linear-gradient(135deg,var(--sand),#f7e4ec)}
-.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin-bottom:16px}
-.hero p{color:var(--mut);font-size:1.15rem;margin-bottom:26px;max-width:46ch}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+svg.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.demo{background:var(--ink);color:#b7ada2;font-size:.7rem;text-align:center;padding:6px;letter-spacing:.08em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;position:sticky;top:0;background:#fffdfaee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;letter-spacing:.02em}
+.logo span{color:var(--clay)}
+nav .lk a{color:var(--mut);text-decoration:none;margin-left:28px;font-size:.88rem;transition:.2s}
+nav .lk a:hover,nav .lk a.act{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:14px 28px;border-radius:4px;text-decoration:none;font-weight:500;border:1px solid var(--ink);cursor:pointer;font-size:.92rem;letter-spacing:.02em;transition:.25s}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn.o{background:transparent;color:var(--ink)}.btn.o:hover{color:#fff}
+.btn.sm{padding:10px 20px;font-size:.85rem}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;padding:64px 5vw 72px;max-width:1280px;margin:auto}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem);line-height:.98;margin:18px 0 22px}
+.hero h1 em{color:var(--clay);font-style:italic}
+.hero p{color:var(--mut);font-size:1.08rem;max-width:44ch;margin-bottom:30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.art{aspect-ratio:1/1.05;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 25%,#f7c9d9,#b5547a 70%);display:grid;place-items:center;font-size:7rem;box-shadow:0 30px 60px #b5547a40;animation:fl 6s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-10px)}}
-.stats{display:flex;justify-content:center;gap:clamp(20px,6vw,70px);flex-wrap:wrap;padding:34px 5vw;border-bottom:1px solid var(--line)}
-.stats div{text-align:center}.stats b{display:block;font-size:2rem;color:var(--rose-d)}.stats span{font:.85rem system-ui;color:var(--mut)}
-section{padding:70px 5vw}
-h2{font-size:2rem;text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:var(--mut);margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1100px;margin:auto}
-.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;transition:.25s}
-.card:hover{box-shadow:0 12px 30px #b5547a22;transform:translateY(-3px)}
-.card .i{font-size:2rem}.card h3{margin:10px 0 6px}.card p{color:var(--mut);font-size:.95rem}
-.card .pr{margin-top:12px;color:var(--rose-d);font:600 .95rem system-ui}
-.alt{background:var(--sand)}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-.chips button{border:1px solid var(--line);background:#fff;padding:8px 18px;border-radius:99px;cursor:pointer;font-size:.9rem}
-.chips button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
-.steps{counter-reset:s}.steps .card{position:relative;padding-top:44px}
-.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;background:var(--rose);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 1rem system-ui}
-.sim{max-width:560px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
-.sim label{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font:1rem system-ui;margin:0;cursor:pointer}
-.sim label span{flex:1}.sim input{width:auto;margin:0}
-.simt{display:flex;justify-content:space-between;font:700 1.2rem system-ui;padding-top:14px}.simt small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
-.car{max-width:640px;margin:auto;text-align:center;min-height:150px}
-.car blockquote{font-size:1.25rem;font-style:italic;animation:fd .5s}
+.pics{position:relative}
+.pics .a{border-radius:260px 260px 6px 6px;aspect-ratio:4/5;width:100%;object-fit:cover;display:block}
+.pics .b{position:absolute;left:-8%;bottom:6%;width:42%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:6px solid var(--paper);box-shadow:0 20px 40px #2a262222}
+.pics .tag{position:absolute;right:-2%;top:14%;background:var(--paper);border:1px solid var(--line);padding:12px 16px;border-radius:6px;font-size:.8rem;box-shadow:0 12px 30px #2a26221a}
+.pics .tag b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--clay);line-height:1}
+.stats{background:var(--sage-l);display:flex;justify-content:center;gap:clamp(24px,8vw,110px);flex-wrap:wrap;padding:34px 5vw}
+.stats div{text-align:center}.stats b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:500;line-height:1}
+.stats span{font-size:.8rem;color:var(--mut);letter-spacing:.04em}
+section{padding:88px 5vw}
+.wrap{max-width:1100px;margin:auto}
+.head{text-align:center;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,4vw,3rem);margin-top:10px}
+.head p{color:var(--mut);max-width:52ch;margin:10px auto 0}
+.chips{display:flex;gap:8px;justify-content:center;margin-bottom:34px}
+.chips button{border:1px solid var(--line);background:none;padding:8px 20px;border-radius:99px;cursor:pointer;font-size:.85rem;color:var(--mut);transition:.2s}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.tr{background:var(--paper);transition:.3s}
+.tr .ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--cream)}
+.tr img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s}
+.tr:hover img{transform:scale(1.05)}
+.tr .ph.ic{display:grid;place-items:center;color:var(--clay)}.tr .ph.ic svg{width:44px;height:44px;stroke-width:1.1}
+.tr h3{font-size:1.55rem;margin:16px 0 4px}
+.tr p{color:var(--mut);font-size:.9rem}
+.tr .pr{margin-top:10px;font-size:.85rem;color:var(--clay-d);font-weight:600;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
+.alt{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+.steps div{position:relative;padding-top:20px;border-top:1px solid var(--ink)}
+.steps .n{font-family:'Cormorant Garamond',serif;font-size:3.2rem;color:var(--clay);line-height:1;display:block;margin-bottom:10px}
+.steps h3{font-size:1.6rem;margin-bottom:6px}.steps p{color:var(--mut);font-size:.92rem}
+.sim{max-width:600px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 28px 28px}
+.sim label{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);margin:0;cursor:pointer;font-size:.95rem}
+.sim label span{flex:1}.sim input{width:auto;margin:0;accent-color:var(--clay);width:18px;height:18px}
+.sim b{font-weight:500;color:var(--mut)}
+.simt{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 0 18px}
+.simt small{display:block;color:var(--sage);font-size:.8rem;font-weight:500;margin-top:2px;min-height:1.2em}
+.simt .v{font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1}
+.car{max-width:720px;margin:auto;text-align:center;min-height:170px}
+.car blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.3;font-style:italic;animation:fd .6s}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}}
-.car small{display:block;margin-top:12px;color:var(--rose-d);font-weight:600;font-style:normal}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
-.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--rose)}
-.form{max-width:540px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
-label{display:block;font:.85rem system-ui;margin-top:14px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:1rem system-ui;margin-top:5px;background:#fff}
-input.er{border-color:#c92a2a}
-.err{color:#c92a2a;font:.78rem system-ui;margin-top:3px;display:none}
+.car small{display:block;margin-top:18px;color:var(--clay);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;font-style:normal}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.dots button{width:28px;height:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--clay)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1000px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.book .side{background:url(img/hidratacao.jpg) center/cover;min-height:340px;position:relative}
+.book .side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#2a2622cc)}
+.book .side div{position:absolute;left:28px;right:28px;bottom:26px;color:#fff;z-index:1}
+.book .side h3{font-size:2rem;line-height:1.1}.book .side p{font-size:.85rem;opacity:.85;margin-top:6px}
+.form{padding:34px}
+label{display:block;font-size:.78rem;margin-top:14px;color:var(--mut);letter-spacing:.04em}
+.form label:first-child{margin-top:0}
+input,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:4px;margin-top:6px;background:var(--paper);outline:none;font-size:.95rem;color:var(--ink)}
+input:focus,select:focus{border-color:var(--clay)}
+input.er{border-color:#c0392b}
+.err{color:#c0392b;font-size:.75rem;margin-top:4px;display:none}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.slots button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:.9rem}
-.slots button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.slots button{border:1px solid var(--line);background:none;padding:8px 14px;border-radius:4px;cursor:pointer;font-size:.85rem}
+.slots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.form .btn{width:100%;margin-top:22px}
-details{max-width:720px;margin:0 auto 10px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff}
-summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:8px}
-footer{background:var(--ink);color:#d9c9de;text-align:center;padding:32px 5vw;font:.9rem system-ui}
-.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;text-decoration:none;box-shadow:0 6px 18px #0004;z-index:20}
-.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:44px 5vw}.art{max-width:300px;margin:auto;font-size:5rem}nav .lk{display:none}}
+.form .btn{width:100%;justify-content:center;margin-top:24px}
+details{max-width:760px;margin:0 auto;border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.4rem;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--clay);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mut);margin-top:10px;font-size:.93rem}
+footer{background:var(--ink);color:#b7ada2;padding:48px 5vw;font-size:.85rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;max-width:none}
+footer .logo{color:#fff;margin-bottom:8px}
+footer small{grid-column:1/-1;border-top:1px solid #4a433c;padding-top:20px;color:#8a8076}
+.wa{position:fixed;right:20px;bottom:20px;background:#25a244;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 24px #0004;z-index:20}
+.wa svg{width:26px;height:26px}
+.rv{opacity:0;transform:translateY(22px);transition:.8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px}.pics{max-width:420px;margin:0 auto}.pics .b{left:0}.book{grid-template-columns:1fr}.book .side{min-height:200px}nav .lk{display:none}section{padding:64px 5vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo">Projeto de demonstração — clínica e dados fictícios</div>
-<nav><b>Aura</b><div><span class="lk"><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#simulador">Simulador</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a></span><a class="btn" href="#agendar" style="padding:10px 20px;color:#fff;margin-left:22px">Agendar</a></div></nav>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.5 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.5 6-7"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21Z"/><path d="M9 10c.5 2 2.500 4 5 5l1.500-1.500-2-1-1 .700c-.800-.400-1.500-1.100-1.900-1.900l.700-1-1-2L9 10Z"/></symbol>
+</defs></svg>
+
+<div class="demo">PROJETO DE DEMONSTRAÇÃO — CLÍNICA E DADOS FICTÍCIOS</div>
+<nav><a class="logo" href="#" style="text-decoration:none;color:inherit">Aura<span>.</span></a>
+<div style="display:flex;align-items:center"><span class="lk"><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#simulador">Simulador</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a></span><a class="btn sm" href="#agendar" style="margin-left:28px">Agendar</a></div></nav>
 
 <header class="hero">
   <div>
-    <h1>Cuide da sua pele com quem entende de você.</h1>
-    <p>Tratamentos faciais e corporais personalizados, com avaliação gratuita e plano sob medida para o seu objetivo.</p>
-    <div class="cta"><a class="btn" href="#agendar">Agendar avaliação gratuita</a><a class="btn o" href="#tratamentos">Ver tratamentos</a></div>
+    <span class="eyebrow">Estética &amp; bem-estar</span>
+    <h1>Sua pele, no <em>seu tempo</em>.</h1>
+    <p>Protocolos faciais e corporais pensados para o seu objetivo, em um ambiente calmo e com profissionais habilitados. A primeira avaliação é por nossa conta.</p>
+    <div class="cta"><a class="btn" href="#agendar">Agendar avaliação gratuita <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn o" href="#tratamentos">Ver tratamentos</a></div>
   </div>
-  <div class="art" aria-hidden="true">🌸</div>
+  <div class="pics">
+    <img class="a" src="img/facial.jpg" alt="Tratamento facial com máscara de argila">
+    <img class="b" src="img/hero.jpg" alt="Toalha, produto e flores sobre a mesa">
+    <div class="tag"><b>4,9</b>avaliação média</div>
+  </div>
 </header>
 
 <div class="stats">
-  <div><b data-n="1200" data-s="+">0</b><span>clientes atendidas</span></div>
-  <div><b data-n="8" data-s=" anos">0</b><span>de experiência</span></div>
-  <div><b data-n="98" data-s="%">0</b><span>de satisfação</span></div>
+  <div><b data-n="1200" data-s="+">0</b><span>CLIENTES ATENDIDAS</span></div>
+  <div><b data-n="8" data-s=" anos">0</b><span>DE EXPERIÊNCIA</span></div>
+  <div><b data-n="98" data-s="%">0</b><span>DE SATISFAÇÃO</span></div>
 </div>
 
-<section id="tratamentos">
-  <h2 class="rv">Nossos tratamentos</h2><p class="sub rv">Protocolos individuais, feitos por profissionais habilitados.</p>
+<section id="tratamentos"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Tratamentos</span><h2>Cuidado feito sob medida</h2><p>Cada protocolo começa com uma avaliação da sua pele e dos seus objetivos.</p></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="trat"></div>
-</section>
+</div></section>
 
-<section id="como" class="alt">
-  <h2 class="rv">Como funciona</h2><p class="sub rv">Simples do primeiro contato ao resultado.</p>
-  <div class="grid steps">
-    <div class="card rv"><h3>Agende</h3><p>Escolha o melhor dia e horário pelo formulário ou WhatsApp.</p></div>
-    <div class="card rv"><h3>Avaliação gratuita</h3><p>Analisamos sua pele e seus objetivos, sem compromisso.</p></div>
-    <div class="card rv"><h3>Plano sob medida</h3><p>Você recebe um protocolo com número de sessões e valores claros.</p></div>
+<section id="como" class="alt"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Como funciona</span><h2>Do primeiro contato ao resultado</h2></div>
+  <div class="steps">
+    <div class="rv"><span class="n">01</span><h3>Agende</h3><p>Escolha o melhor dia e horário pelo formulário ou pelo WhatsApp.</p></div>
+    <div class="rv"><span class="n">02</span><h3>Avaliação gratuita</h3><p>Analisamos sua pele e conversamos sobre o que você busca, sem compromisso.</p></div>
+    <div class="rv"><span class="n">03</span><h3>Plano sob medida</h3><p>Você recebe um protocolo com número de sessões e valores claros.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="simulador">
-  <h2 class="rv">Simule seu pacote</h2><p class="sub rv">Marque os tratamentos e veja o valor estimado. Pacotes com 3 ou mais têm 10% de desconto.</p>
+<section id="simulador"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Simulador</span><h2>Monte o seu pacote</h2><p>Marque os tratamentos e veja o valor estimado. Pacotes com 3 ou mais ganham 10% de desconto.</p></div>
   <div class="sim rv" id="sim"></div>
-</section>
+</div></section>
 
-<section id="depoimentos" class="alt">
-  <h2 class="rv">Quem já passou por aqui</h2><p class="sub rv">Depoimentos fictícios, apenas para a demonstração do layout.</p>
+<section id="depoimentos" class="alt"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Depoimentos</span><h2>Quem já passou por aqui</h2><p>Textos fictícios, apenas para demonstrar o layout.</p></div>
   <div class="car" id="car"></div><div class="dots" id="dots"></div>
-</section>
+</div></section>
 
-<section id="agendar">
-  <h2 class="rv">Agende sua avaliação gratuita</h2><p class="sub rv">Escolha dia e horário e continuamos pelo WhatsApp.</p>
-  <form class="form rv" id="f" novalidate>
-    <label>Seu nome<input id="n" autocomplete="name"><span class="err">Informe seu nome.</span></label>
+<section id="agendar"><div class="book rv">
+  <div class="side"><div><h3>Sua avaliação gratuita começa aqui.</h3><p>Escolha um horário e continuamos a conversa pelo WhatsApp.</p></div></div>
+  <form class="form" id="f" novalidate>
+    <label>Nome<input id="n" autocomplete="name"><span class="err">Informe seu nome.</span></label>
     <label>WhatsApp<input id="t" type="tel" inputmode="tel" placeholder="(32) 90000-0000"><span class="err">Informe um número válido com DDD.</span></label>
     <label>Tratamento de interesse<select id="s"></select></label>
-    <label>Data<input id="d" type="date"><span class="err">Escolha uma data (de segunda a sábado).</span></label>
-    <div id="slotsBox" style="display:none"><label>Horário</label><div class="slots" id="slots"></div><span class="err" id="slotErr">Escolha um horário.</span></div>
-    <button class="btn" type="submit">Agendar pelo WhatsApp</button>
+    <label>Data<input id="d" type="date"><span class="err">Escolha uma data de segunda a sábado.</span></label>
+    <div id="slotsBox" style="display:none"><label>Horário disponível</label><div class="slots" id="slots"></div><span class="err" id="slotErr">Escolha um horário.</span></div>
+    <button class="btn" type="submit"><svg class="i"><use href="#i-wa"/></svg> Agendar pelo WhatsApp</button>
   </form>
-</section>
+</div></section>
 
-<section id="faq" class="alt">
-  <h2 class="rv">Dúvidas frequentes</h2><p class="sub">&nbsp;</p>
+<section id="faq" class="alt"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
   <details><summary>A avaliação realmente é gratuita?</summary><p>Sim. Você conhece a clínica, tira dúvidas e recebe uma proposta sem compromisso.</p></details>
   <details><summary>Quantas sessões são necessárias?</summary><p>Depende do objetivo e da sua pele. O número é definido na avaliação.</p></details>
   <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão em até 6x e dinheiro.</p></details>
   <details><summary>Preciso de preparo antes da sessão?</summary><p>Orientamos cada caso no agendamento, conforme o procedimento.</p></details>
-</section>
+</div></section>
 
-<footer>Clínica Aura · Rua Exemplo, 123 — Centro · Seg a Sáb, 9h às 19h<br>Página de demonstração — não representa uma clínica real.</footer>
-<a class="wa" href="https://wa.me/5532999999999" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<footer>
+  <div><div class="logo">Aura<span>.</span></div>Estética &amp; bem-estar</div>
+  <div>Rua Exemplo, 123 — Centro<br>Seg a Sáb, 9h às 19h</div>
+  <div>(32) 99999-9999<br>contato@exemplo.com</div>
+  <small>Página de demonstração — não representa uma clínica real. Fotos: Unsplash.</small>
+</footer>
+<a class="wa" href="https://wa.me/5532999999999" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
 
 <script>
-const WHATS="5532999999999"; // fictício — trocar pelo número da clínica
+const WHATS="5532999999999"; // fictício — trocar pelo número real
 const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const T=[
- {n:"Limpeza de pele profunda",c:"Facial",p:120,i:"✨",d:"Remove impurezas, controla a oleosidade e devolve o viço."},
- {n:"Peeling e hidratação",c:"Facial",p:180,i:"💧",d:"Renovação celular com hidratação intensa para manchas e textura."},
- {n:"Drenagem linfática",c:"Corporal",p:110,i:"💆",d:"Reduz inchaço e retenção, com sensação imediata de leveza."},
- {n:"Massagem modeladora",c:"Corporal",p:150,i:"⚡",d:"Protocolo para flacidez, gordura localizada e celulite."},
- {n:"Design de sobrancelhas",c:"Facial",p:60,i:"🪞",d:"Desenho personalizado conforme o formato do seu rosto."}];
+ {n:"Limpeza de pele profunda",c:"Facial",p:120,img:"facial",d:"Remove impurezas, controla a oleosidade e devolve o viço."},
+ {n:"Peeling e hidratação",c:"Facial",p:180,img:"hidratacao",d:"Renovação celular com hidratação intensa para manchas e textura."},
+ {n:"Drenagem linfática",c:"Corporal",p:110,img:"corporal",d:"Reduz inchaço e retenção, com sensação imediata de leveza."},
+ {n:"Massagem modeladora",c:"Corporal",p:150,ic:"spark",d:"Protocolo para flacidez, gordura localizada e celulite."},
+ {n:"Design de sobrancelhas",c:"Facial",p:60,ic:"eye",d:"Desenho personalizado conforme o formato do seu rosto."}];
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 
-// tratamentos com filtro
-let cat="Todos";
-const cats=["Todos",...new Set(T.map(t=>t.c))];
+let cat="Todos";const cats=["Todos",...new Set(T.map(t=>t.c))];
 function renderT(){
   $("chips").innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c==cat?"on":"";b.onclick=()=>{cat=c;renderT()};$("chips").append(b)});
-  $("trat").innerHTML=T.filter(t=>cat=="Todos"||t.c==cat).map(t=>`<div class="card"><div class="i">${t.i}</div><h3>${t.n}</h3><p>${t.d}</p><div class="pr">a partir de ${brl(t.p)}</div></div>`).join("");
+  $("trat").innerHTML=T.filter(t=>cat=="Todos"||t.c==cat).map(t=>`<article class="tr"><div class="ph ${t.img?"":"ic"}">${t.img?`<img src="img/${t.img}.jpg" alt="${t.n}" loading="lazy">`:ic(t.ic)}</div><h3>${t.n}</h3><p>${t.d}</p><div class="pr"><span>a partir de</span><span>${brl(t.p)}</span></div></article>`).join("");
 }
 renderT();
 
-// simulador
-$("sim").innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t.i} ${t.n}</span><b>${brl(t.p)}</b></label>`).join("")+
- `<div class="simt"><div>Total estimado<small id="simd"></small></div><span id="simv">R$ 0,00</span></div><a class="btn" href="#agendar" style="display:block;text-align:center;margin-top:16px">Quero esse pacote</a>`;
+$("sim").innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t.n}</span><b>${brl(t.p)}</b></label>`).join("")+
+ `<div class="simt"><div>Total estimado<small id="simd"></small></div><span class="v" id="simv">R$ 0,00</span></div><a class="btn" href="#agendar" style="width:100%;justify-content:center">Quero esse pacote</a>`;
 function sim(){const sel=[...document.querySelectorAll("#sim input:checked")].map(c=>T[c.dataset.i]);
   const s=sel.reduce((a,t)=>a+t.p,0),d=sel.length>=3?s*.1:0;
   $("simv").textContent=brl(s-d);$("simd").textContent=d?`Desconto de ${brl(d)} aplicado`:sel.length?"Adicione mais "+(3-sel.length)+" para ganhar 10%":"";
-  $("s").value=sel.length?sel.map(t=>t.n).join(" + "):$("s").options[0].value;
-  if(sel.length){const v=sel.map(t=>t.n).join(" + ");if(![...$("s").options].some(o=>o.value==v))$("s").add(new Option(v,v));$("s").value=v}}
+  if(sel.length){const v=sel.map(t=>t.n).join(" + ");if(![...$("s").options].some(o=>o.value==v))$("s").add(new Option(v,v));$("s").value=v}else $("s").selectedIndex=0}
 document.querySelectorAll("#sim input").forEach(c=>c.onchange=sim);
 T.forEach(t=>$("s").add(new Option(t.n,t.n)));$("s").add(new Option("Ainda não sei","Ainda não sei"));
 
-// carrossel
 const D=[["Atendimento atencioso e a pele mudou muito em poucas sessões.","Cliente A."],["Ambiente acolhedor e tudo explicado antes de começar.","Cliente B."],["Marquei pelo WhatsApp em um minuto. Super prático.","Cliente C."]];
 let ci=0,timer;
 function car(i){ci=i;$("car").innerHTML=`<blockquote>“${D[i][0]}”<small>${D[i][1]}</small></blockquote>`;
-  $("dots").innerHTML="";D.forEach((_,k)=>{const b=document.createElement("button");b.className=k==i?"on":"";b.setAttribute("aria-label","Depoimento "+(k+1));b.onclick=()=>{car(k);clearInterval(timer);timer=setInterval(()=>car((ci+1)%D.length),6000)};$("dots").append(b)})}
-car(0);timer=setInterval(()=>car((ci+1)%D.length),6000);
+  $("dots").innerHTML="";D.forEach((_,k)=>{const b=document.createElement("button");b.className=k==i?"on":"";b.setAttribute("aria-label","Depoimento "+(k+1));b.onclick=()=>{car(k);clearInterval(timer);timer=setInterval(()=>car((ci+1)%D.length),6500)};$("dots").append(b)})}
+car(0);timer=setInterval(()=>car((ci+1)%D.length),6500);
 
-// agenda: data + horários (alguns indisponíveis, determinísticos pela data)
 const dt=$("d"),hoje=new Date();hoje.setHours(0,0,0,0);
 const iso=d=>d.toISOString().slice(0,10);
 const min=new Date(hoje);min.setDate(min.getDate()+1);dt.min=iso(min);
@@ -190,7 +241,6 @@ dt.onchange=()=>{slot="";const d=new Date(dt.value+"T12:00");const err=dt.nextEl
     b.disabled=(seed*7+i*3)%5==0||(d.getDay()==6&&i>4);
     b.onclick=()=>{slot=h;[...$("slots").children].forEach(x=>x.classList.toggle("on",x==b));$("slotErr").style.display="none"};$("slots").append(b)})};
 
-// máscara + envio
 $("t").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,11);v=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length>10?7:6)}-${v.slice(v.length>10?7:6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;e.target.value=v};
 $("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
   const chk=(el,c)=>{el.classList.toggle("er",!c);el.nextElementSibling.style.display=c?"none":"block";if(!c)ok=false};
@@ -201,8 +251,7 @@ $("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
   const msg=`Olá! Quero agendar uma avaliação gratuita.\nNome: ${$("n").value.trim()}\nWhatsApp: ${$("t").value}\nInteresse: ${$("s").value}\nData: ${d}/${m}/${y} às ${slot}`;
   window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank")});
 
-// contadores, reveal e menu ativo
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");io.unobserve(en.target)}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");io.unobserve(en.target)}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;co.unobserve(en.target);
   document.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n;let c=0;const st=Math.max(1,Math.round(n/40));const iv=setInterval(()=>{c=Math.min(n,c+st);b.textContent=c+b.dataset.s;if(c>=n)clearInterval(iv)},30)})}),{threshold:.4});
