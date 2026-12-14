@@ -47,7 +47,9 @@ section{padding:88px 5vw}
 .chips{display:flex;gap:8px;justify-content:center;margin-bottom:34px}
 .chips button{border:1px solid var(--line);background:none;padding:8px 20px;border-radius:99px;cursor:pointer;font-size:.85rem;color:var(--mut);transition:.2s}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.tr .ph{position:relative}.dur{position:absolute;left:12px;top:12px;background:#fffdfae6;font-size:.72rem;padding:4px 10px;border-radius:99px;color:var(--ink);letter-spacing:.03em}
 .tr{background:var(--paper);transition:.3s}
 .tr .ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--cream)}
 .tr img{width:100%;height:100%;object-fit:cover;display:block;transition:.6s}
@@ -57,6 +59,17 @@ section{padding:88px 5vw}
 .tr p{color:var(--mut);font-size:.9rem}
 .tr .pr{margin-top:10px;font-size:.85rem;color:var(--clay-d);font-weight:600;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}
 .alt{background:var(--cream)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.about h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:12px 0 18px}
+.lead{color:var(--mut);font-size:1.02rem;max-width:46ch}
+.aimg{position:relative;padding:0 12% 12% 0}
+.aimg .x{width:100%;aspect-ratio:9/11;object-fit:cover;border-radius:4px;display:block}
+.aimg .y{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:8px solid var(--paper)}
+.dif{list-style:none;padding:0;margin-top:26px;display:grid;gap:18px}
+.dif li{display:flex;gap:14px;font-size:.9rem;color:var(--mut)}
+.dif li svg{color:var(--clay);margin-top:3px;width:20px;height:20px}
+.dif b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
 .steps div{position:relative;padding-top:20px;border-top:1px solid var(--ink)}
 .steps .n{font-family:'Cormorant Garamond',serif;font-size:3.2rem;color:var(--clay);line-height:1;display:block;margin-bottom:10px}
@@ -68,7 +81,14 @@ section{padding:88px 5vw}
 .simt{display:flex;justify-content:space-between;align-items:flex-end;padding:22px 0 18px}
 .simt small{display:block;color:var(--sage);font-size:.8rem;font-weight:500;margin-top:2px;min-height:1.2em}
 .simt .v{font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1}
-.car{max-width:720px;margin:auto;text-align:center;min-height:170px}
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dep{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:28px;margin:0;display:flex;flex-direction:column}
+.dep blockquote{font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.35;flex:1;margin:14px 0 22px}
+.stars{color:var(--clay);display:flex;gap:2px}.stars svg{width:15px;height:15px}
+.dep figcaption{display:flex;gap:12px;align-items:center;font-size:.8rem;color:var(--mut)}
+.dep figcaption b{display:block;color:var(--ink);font-size:.9rem;font-weight:600}
+.av{width:38px;height:38px;border-radius:50%;background:var(--sage-l);color:var(--sage);display:grid;place-items:center;font-weight:600}
+@media(max-width:860px){.deps{grid-template-columns:1fr}}
 .car blockquote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.3;font-style:italic;animation:fd .6s}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}}
 .car small{display:block;margin-top:18px;color:var(--clay);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;font-style:normal}
@@ -112,13 +132,15 @@ footer small{grid-column:1/-1;border-top:1px solid #4a433c;padding-top:20px;colo
 <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21Z"/><path d="M9 10c.5 2 2.500 4 5 5l1.500-1.500-2-1-1 .700c-.800-.400-1.500-1.100-1.900-1.900l.700-1-1-2L9 10Z"/></symbol>
 </defs></svg>
 
 <div class="demo">PROJETO DE DEMONSTRAÇÃO — CLÍNICA E DADOS FICTÍCIOS</div>
 <nav><a class="logo" href="#" style="text-decoration:none;color:inherit">Aura<span>.</span></a>
-<div style="display:flex;align-items:center"><span class="lk"><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#simulador">Simulador</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a></span><a class="btn sm" href="#agendar" style="margin-left:28px">Agendar</a></div></nav>
+<div style="display:flex;align-items:center"><span class="lk"><a href="#tratamentos">Tratamentos</a><a href="#sobre">Sobre</a><a href="#como">Como funciona</a><a href="#simulador">Simulador</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a></span><a class="btn sm" href="#agendar" style="margin-left:28px">Agendar</a></div></nav>
 
 <header class="hero">
   <div>
@@ -128,7 +150,7 @@ footer small{grid-column:1/-1;border-top:1px solid #4a433c;padding-top:20px;colo
     <div class="cta"><a class="btn" href="#agendar">Agendar avaliação gratuita <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn o" href="#tratamentos">Ver tratamentos</a></div>
   </div>
   <div class="pics">
-    <img class="a" src="img/facial.jpg" alt="Tratamento facial com máscara de argila">
+    <img class="a" src="img/destaque.jpg" alt="Profissional realizando procedimento facial em cabine">
     <img class="b" src="img/hero.jpg" alt="Toalha, produto e flores sobre a mesa">
     <div class="tag"><b>4,9</b>avaliação média</div>
   </div>
@@ -146,7 +168,7 @@ footer small{grid-column:1/-1;border-top:1px solid #4a433c;padding-top:20px;colo
   <div class="grid" id="trat"></div>
 </div></section>
 
-<section id="como" class="alt"><div class="wrap">
+<section id="como"><div class="wrap">
   <div class="head rv"><span class="eyebrow">Como funciona</span><h2>Do primeiro contato ao resultado</h2></div>
   <div class="steps">
     <div class="rv"><span class="n">01</span><h3>Agende</h3><p>Escolha o melhor dia e horário pelo formulário ou pelo WhatsApp.</p></div>
@@ -155,14 +177,28 @@ footer small{grid-column:1/-1;border-top:1px solid #4a433c;padding-top:20px;colo
   </div>
 </div></section>
 
-<section id="simulador"><div class="wrap">
+<section id="sobre"><div class="wrap about">
+  <div class="aimg rv"><img class="x" src="img/ambiente.jpg" alt="Área de descanso da clínica com plantas e piscina" loading="lazy"><img class="y" src="img/detalhe.jpg" alt="Aplicação de sérum com conta-gotas" loading="lazy"></div>
+  <div class="rv">
+    <span class="eyebrow">Sobre a Aura</span>
+    <h2>Um espaço pensado para desacelerar</h2>
+    <p class="lead">Atendimento com hora marcada, sem pressa, em salas reservadas. Antes de qualquer procedimento, explicamos o que será feito, quanto tempo leva e qual resultado esperar.</p>
+    <ul class="dif">
+      <li><svg class="i"><use href="#i-check"/></svg><div><b>Profissionais habilitadas</b>Esteticistas formadas, com atualização constante.</div></li>
+      <li><svg class="i"><use href="#i-check"/></svg><div><b>Produtos de grau profissional</b>Linhas dermatológicas e materiais descartáveis.</div></li>
+      <li><svg class="i"><use href="#i-check"/></svg><div><b>Plano com valores claros</b>Você sabe o custo total antes de começar.</div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="simulador" class="alt"><div class="wrap">
   <div class="head rv"><span class="eyebrow">Simulador</span><h2>Monte o seu pacote</h2><p>Marque os tratamentos e veja o valor estimado. Pacotes com 3 ou mais ganham 10% de desconto.</p></div>
   <div class="sim rv" id="sim"></div>
 </div></section>
 
 <section id="depoimentos" class="alt"><div class="wrap">
-  <div class="head rv"><span class="eyebrow">Depoimentos</span><h2>Quem já passou por aqui</h2><p>Textos fictícios, apenas para demonstrar o layout.</p></div>
-  <div class="car" id="car"></div><div class="dots" id="dots"></div>
+  <div class="head rv"><span class="eyebrow">Depoimentos</span><h2>Quem já passou por aqui</h2><p>Depoimentos fictícios, criados para esta demonstração.</p></div>
+  <div class="deps" id="deps"></div>
 </div></section>
 
 <section id="agendar"><div class="book rv">
@@ -198,17 +234,18 @@ const WHATS="5532999999999"; // fictício — trocar pelo número real
 const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const T=[
- {n:"Limpeza de pele profunda",c:"Facial",p:120,img:"facial",d:"Remove impurezas, controla a oleosidade e devolve o viço."},
- {n:"Peeling e hidratação",c:"Facial",p:180,img:"hidratacao",d:"Renovação celular com hidratação intensa para manchas e textura."},
- {n:"Drenagem linfática",c:"Corporal",p:110,img:"corporal",d:"Reduz inchaço e retenção, com sensação imediata de leveza."},
- {n:"Massagem modeladora",c:"Corporal",p:150,ic:"spark",d:"Protocolo para flacidez, gordura localizada e celulite."},
- {n:"Design de sobrancelhas",c:"Facial",p:60,ic:"eye",d:"Desenho personalizado conforme o formato do seu rosto."}];
+ {n:"Limpeza de pele profunda",c:"Facial",p:120,img:"facial",d:"Remove impurezas, controla a oleosidade e devolve o viço.",dur:"60 min"},
+ {n:"Peeling e hidratação",c:"Facial",p:180,img:"hidratacao",d:"Renovação celular com hidratação intensa para manchas e textura.",dur:"50 min"},
+ {n:"Rejuvenescimento facial",c:"Facial",p:220,img:"rejuvenescimento",d:"Estímulo de colágeno para firmeza, linhas finas e luminosidade.",dur:"45 min"},
+ {n:"Drenagem linfática",c:"Corporal",p:110,img:"corporal",d:"Reduz inchaço e retenção, com sensação imediata de leveza.",dur:"50 min"},
+ {n:"Massagem relaxante",c:"Corporal",p:130,img:"relaxante",d:"Óleos aquecidos e movimentos lentos para aliviar a tensão.",dur:"60 min"},
+ {n:"Pedras quentes",c:"Corporal",p:160,img:"pedras",d:"Calor das pedras vulcânicas para relaxar a musculatura profunda.",dur:"70 min"}];
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 
 let cat="Todos";const cats=["Todos",...new Set(T.map(t=>t.c))];
 function renderT(){
   $("chips").innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c==cat?"on":"";b.onclick=()=>{cat=c;renderT()};$("chips").append(b)});
-  $("trat").innerHTML=T.filter(t=>cat=="Todos"||t.c==cat).map(t=>`<article class="tr"><div class="ph ${t.img?"":"ic"}">${t.img?`<img src="img/${t.img}.jpg" alt="${t.n}" loading="lazy">`:ic(t.ic)}</div><h3>${t.n}</h3><p>${t.d}</p><div class="pr"><span>a partir de</span><span>${brl(t.p)}</span></div></article>`).join("");
+  $("trat").innerHTML=T.filter(t=>cat=="Todos"||t.c==cat).map(t=>`<article class="tr"><div class="ph"><img src="img/${t.img}.jpg" alt="${t.n}" loading="lazy"><span class="dur">${t.dur}</span></div><h3>${t.n}</h3><p>${t.d}</p><div class="pr"><span>a partir de</span><span>${brl(t.p)}</span></div></article>`).join("");
 }
 renderT();
 
@@ -221,11 +258,10 @@ function sim(){const sel=[...document.querySelectorAll("#sim input:checked")].ma
 document.querySelectorAll("#sim input").forEach(c=>c.onchange=sim);
 T.forEach(t=>$("s").add(new Option(t.n,t.n)));$("s").add(new Option("Ainda não sei","Ainda não sei"));
 
-const D=[["Atendimento atencioso e a pele mudou muito em poucas sessões.","Cliente A."],["Ambiente acolhedor e tudo explicado antes de começar.","Cliente B."],["Marquei pelo WhatsApp em um minuto. Super prático.","Cliente C."]];
-let ci=0,timer;
-function car(i){ci=i;$("car").innerHTML=`<blockquote>“${D[i][0]}”<small>${D[i][1]}</small></blockquote>`;
-  $("dots").innerHTML="";D.forEach((_,k)=>{const b=document.createElement("button");b.className=k==i?"on":"";b.setAttribute("aria-label","Depoimento "+(k+1));b.onclick=()=>{car(k);clearInterval(timer);timer=setInterval(()=>car((ci+1)%D.length),6500)};$("dots").append(b)})}
-car(0);timer=setInterval(()=>car((ci+1)%D.length),6500);
+const D=[["Fiz a avaliação sem compromisso e saí com um plano bem explicado. Em quatro sessões a textura da pele mudou bastante.","Camila R.","Limpeza + peeling"],
+ ["O ambiente é muito tranquilo e a profissional explica tudo antes de começar. Virou meu momento da semana.","Beatriz M.","Massagem relaxante"],
+ ["Marquei pelo WhatsApp em um minuto e fui atendida no horário. Pontualidade faz diferença para quem trabalha.","Larissa T.","Drenagem linfática"]];
+$("deps").innerHTML=D.map(d=>`<figure class="dep rv in"><div class="stars">${'<svg class="i"><use href="#i-star"/></svg>'.repeat(5)}</div><blockquote>“${d[0]}”</blockquote><figcaption><span class="av">${d[1][0]}</span><div><b>${d[1]}</b>${d[2]}</div></figcaption></figure>`).join("");
 
 const dt=$("d"),hoje=new Date();hoje.setHours(0,0,0,0);
 const iso=d=>d.toISOString().slice(0,10);
