@@ -10,44 +10,69 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fff;line-height:1.55}
-.sans,button,input,select,nav,.btn,small{font-family:system-ui,Segoe UI,Roboto,sans-serif}
+button,input,select,nav,.btn,small,.sans{font-family:system-ui,Segoe UI,Roboto,sans-serif}
 .demo{background:var(--ink);color:#f3d9e4;font:.75rem system-ui;text-align:center;padding:5px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;position:sticky;top:0;background:#fffe;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;position:sticky;top:0;background:#fffe;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
 nav b{font-size:1.4rem;color:var(--rose-d)}
 nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:.95rem}
-.btn{display:inline-block;background:var(--rose);color:#fff;padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
-.btn:hover{background:var(--rose-d)}
+nav a.act{color:var(--rose-d);font-weight:700}
+.btn{display:inline-block;background:var(--rose);color:#fff;padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:.2s}
+.btn:hover{background:var(--rose-d);transform:translateY(-1px)}
 .btn.o{background:transparent;color:var(--rose-d);border:2px solid var(--rose)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 5vw;background:linear-gradient(135deg,var(--sand),#f7e4ec)}
 .hero h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin-bottom:16px}
 .hero p{color:var(--mut);font-size:1.15rem;margin-bottom:26px;max-width:46ch}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.art{aspect-ratio:1/1.05;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 25%,#f7c9d9,#b5547a 70%);display:grid;place-items:center;font-size:7rem;box-shadow:0 30px 60px #b5547a40}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.art{aspect-ratio:1/1.05;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 25%,#f7c9d9,#b5547a 70%);display:grid;place-items:center;font-size:7rem;box-shadow:0 30px 60px #b5547a40;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.stats{display:flex;justify-content:center;gap:clamp(20px,6vw,70px);flex-wrap:wrap;padding:34px 5vw;border-bottom:1px solid var(--line)}
+.stats div{text-align:center}.stats b{display:block;font-size:2rem;color:var(--rose-d)}.stats span{font:.85rem system-ui;color:var(--mut)}
 section{padding:70px 5vw}
 h2{font-size:2rem;text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:var(--mut);margin-bottom:38px}
+.sub{text-align:center;color:var(--mut);margin-bottom:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1100px;margin:auto}
-.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff}
+.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;transition:.25s}
+.card:hover{box-shadow:0 12px 30px #b5547a22;transform:translateY(-3px)}
 .card .i{font-size:2rem}.card h3{margin:10px 0 6px}.card p{color:var(--mut);font-size:.95rem}
 .card .pr{margin-top:12px;color:var(--rose-d);font:600 .95rem system-ui}
 .alt{background:var(--sand)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.chips button{border:1px solid var(--line);background:#fff;padding:8px 18px;border-radius:99px;cursor:pointer;font-size:.9rem}
+.chips button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
 .steps{counter-reset:s}.steps .card{position:relative;padding-top:44px}
 .steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;background:var(--rose);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 1rem system-ui}
-.dep{font-style:italic}.dep small{display:block;margin-top:10px;font-style:normal;color:var(--rose-d);font-weight:600}
-.form{max-width:520px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.sim{max-width:560px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.sim label{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font:1rem system-ui;margin:0;cursor:pointer}
+.sim label span{flex:1}.sim input{width:auto;margin:0}
+.simt{display:flex;justify-content:space-between;font:700 1.2rem system-ui;padding-top:14px}.simt small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}
+.car{max-width:640px;margin:auto;text-align:center;min-height:150px}
+.car blockquote{font-size:1.25rem;font-style:italic;animation:fd .5s}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.car small{display:block;margin-top:12px;color:var(--rose-d);font-weight:600;font-style:normal}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--rose)}
+.form{max-width:540px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
 label{display:block;font:.85rem system-ui;margin-top:14px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:1rem system-ui;margin-top:5px}
-.form .btn{width:100%;margin-top:20px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:1rem system-ui;margin-top:5px;background:#fff}
+input.er{border-color:#c92a2a}
+.err{color:#c92a2a;font:.78rem system-ui;margin-top:3px;display:none}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.slots button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:.9rem}
+.slots button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.form .btn{width:100%;margin-top:22px}
 details{max-width:720px;margin:0 auto 10px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff}
 summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:8px}
 footer{background:var(--ink);color:#d9c9de;text-align:center;padding:32px 5vw;font:.9rem system-ui}
 .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;text-decoration:none;box-shadow:0 6px 18px #0004;z-index:20}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:44px 5vw}.art{max-width:300px;margin:auto;font-size:5rem}nav a{display:none}}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:44px 5vw}.art{max-width:300px;margin:auto;font-size:5rem}nav .lk{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="demo">Projeto de demonstração — clínica e dados fictícios</div>
-<nav><b>Aura</b><div><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a class="btn" href="#agendar" style="padding:10px 20px;color:#fff;margin-left:22px">Agendar</a></div></nav>
+<nav><b>Aura</b><div><span class="lk"><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#simulador">Simulador</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a></span><a class="btn" href="#agendar" style="padding:10px 20px;color:#fff;margin-left:22px">Agendar</a></div></nav>
 
 <header class="hero">
   <div>
@@ -58,47 +83,51 @@ footer{background:var(--ink);color:#d9c9de;text-align:center;padding:32px 5vw;fo
   <div class="art" aria-hidden="true">🌸</div>
 </header>
 
+<div class="stats">
+  <div><b data-n="1200" data-s="+">0</b><span>clientes atendidas</span></div>
+  <div><b data-n="8" data-s=" anos">0</b><span>de experiência</span></div>
+  <div><b data-n="98" data-s="%">0</b><span>de satisfação</span></div>
+</div>
+
 <section id="tratamentos">
-  <h2>Nossos tratamentos</h2><p class="sub">Protocolos individuais, feitos por profissionais habilitados.</p>
-  <div class="grid">
-    <div class="card"><div class="i">✨</div><h3>Limpeza de pele profunda</h3><p>Remove impurezas, controla a oleosidade e devolve o viço.</p><div class="pr">a partir de R$ 120</div></div>
-    <div class="card"><div class="i">💧</div><h3>Peeling e hidratação</h3><p>Renovação celular com hidratação intensa para manchas e textura.</p><div class="pr">a partir de R$ 180</div></div>
-    <div class="card"><div class="i">💆</div><h3>Drenagem linfática</h3><p>Reduz inchaço e retenção, com sensação imediata de leveza.</p><div class="pr">a partir de R$ 110</div></div>
-    <div class="card"><div class="i">⚡</div><h3>Tratamentos corporais</h3><p>Protocolos para flacidez, gordura localizada e celulite.</p><div class="pr">a partir de R$ 150</div></div>
-  </div>
+  <h2 class="rv">Nossos tratamentos</h2><p class="sub rv">Protocolos individuais, feitos por profissionais habilitados.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="trat"></div>
 </section>
 
 <section id="como" class="alt">
-  <h2>Como funciona</h2><p class="sub">Simples do primeiro contato ao resultado.</p>
+  <h2 class="rv">Como funciona</h2><p class="sub rv">Simples do primeiro contato ao resultado.</p>
   <div class="grid steps">
-    <div class="card"><h3>Agende</h3><p>Escolha o melhor dia e horário pelo formulário ou WhatsApp.</p></div>
-    <div class="card"><h3>Avaliação gratuita</h3><p>Analisamos sua pele e seus objetivos, sem compromisso.</p></div>
-    <div class="card"><h3>Plano sob medida</h3><p>Você recebe um protocolo com número de sessões e valores claros.</p></div>
+    <div class="card rv"><h3>Agende</h3><p>Escolha o melhor dia e horário pelo formulário ou WhatsApp.</p></div>
+    <div class="card rv"><h3>Avaliação gratuita</h3><p>Analisamos sua pele e seus objetivos, sem compromisso.</p></div>
+    <div class="card rv"><h3>Plano sob medida</h3><p>Você recebe um protocolo com número de sessões e valores claros.</p></div>
   </div>
 </section>
 
-<section id="depoimentos">
-  <h2>Quem já passou por aqui</h2><p class="sub">Depoimentos fictícios, apenas para a demonstração do layout.</p>
-  <div class="grid">
-    <div class="card dep">“Atendimento atencioso e a pele mudou muito em poucas sessões.”<small>Cliente A.</small></div>
-    <div class="card dep">“Ambiente acolhedor e tudo explicado antes de começar.”<small>Cliente B.</small></div>
-    <div class="card dep">“Marquei pelo WhatsApp em um minuto. Super prático.”<small>Cliente C.</small></div>
-  </div>
+<section id="simulador">
+  <h2 class="rv">Simule seu pacote</h2><p class="sub rv">Marque os tratamentos e veja o valor estimado. Pacotes com 3 ou mais têm 10% de desconto.</p>
+  <div class="sim rv" id="sim"></div>
 </section>
 
-<section id="agendar" class="alt">
-  <h2>Agende sua avaliação gratuita</h2><p class="sub">Preencha e continuamos a conversa pelo WhatsApp.</p>
-  <form class="form" id="f">
-    <label>Seu nome<input id="n" required></label>
-    <label>Telefone / WhatsApp<input id="t" type="tel" required placeholder="(32) 90000-0000"></label>
-    <label>Tratamento de interesse<select id="s"><option>Limpeza de pele profunda</option><option>Peeling e hidratação</option><option>Drenagem linfática</option><option>Tratamentos corporais</option><option>Ainda não sei</option></select></label>
-    <label>Melhor período<select id="p"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+<section id="depoimentos" class="alt">
+  <h2 class="rv">Quem já passou por aqui</h2><p class="sub rv">Depoimentos fictícios, apenas para a demonstração do layout.</p>
+  <div class="car" id="car"></div><div class="dots" id="dots"></div>
+</section>
+
+<section id="agendar">
+  <h2 class="rv">Agende sua avaliação gratuita</h2><p class="sub rv">Escolha dia e horário e continuamos pelo WhatsApp.</p>
+  <form class="form rv" id="f" novalidate>
+    <label>Seu nome<input id="n" autocomplete="name"><span class="err">Informe seu nome.</span></label>
+    <label>WhatsApp<input id="t" type="tel" inputmode="tel" placeholder="(32) 90000-0000"><span class="err">Informe um número válido com DDD.</span></label>
+    <label>Tratamento de interesse<select id="s"></select></label>
+    <label>Data<input id="d" type="date"><span class="err">Escolha uma data (de segunda a sábado).</span></label>
+    <div id="slotsBox" style="display:none"><label>Horário</label><div class="slots" id="slots"></div><span class="err" id="slotErr">Escolha um horário.</span></div>
     <button class="btn" type="submit">Agendar pelo WhatsApp</button>
   </form>
 </section>
 
-<section id="faq">
-  <h2>Dúvidas frequentes</h2><p class="sub">&nbsp;</p>
+<section id="faq" class="alt">
+  <h2 class="rv">Dúvidas frequentes</h2><p class="sub">&nbsp;</p>
   <details><summary>A avaliação realmente é gratuita?</summary><p>Sim. Você conhece a clínica, tira dúvidas e recebe uma proposta sem compromisso.</p></details>
   <details><summary>Quantas sessões são necessárias?</summary><p>Depende do objetivo e da sua pele. O número é definido na avaliação.</p></details>
   <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão em até 6x e dinheiro.</p></details>
@@ -110,10 +139,77 @@ footer{background:var(--ink);color:#d9c9de;text-align:center;padding:32px 5vw;fo
 
 <script>
 const WHATS="5532999999999"; // fictício — trocar pelo número da clínica
-document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
-  const g=id=>document.getElementById(id).value.trim();
-  const m=`Olá! Quero agendar uma avaliação gratuita.\nNome: ${g("n")}\nTelefone: ${g("t")}\nTratamento: ${g("s")}\nPeríodo: ${g("p")}`;
-  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(m),"_blank")});
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const T=[
+ {n:"Limpeza de pele profunda",c:"Facial",p:120,i:"✨",d:"Remove impurezas, controla a oleosidade e devolve o viço."},
+ {n:"Peeling e hidratação",c:"Facial",p:180,i:"💧",d:"Renovação celular com hidratação intensa para manchas e textura."},
+ {n:"Drenagem linfática",c:"Corporal",p:110,i:"💆",d:"Reduz inchaço e retenção, com sensação imediata de leveza."},
+ {n:"Massagem modeladora",c:"Corporal",p:150,i:"⚡",d:"Protocolo para flacidez, gordura localizada e celulite."},
+ {n:"Design de sobrancelhas",c:"Facial",p:60,i:"🪞",d:"Desenho personalizado conforme o formato do seu rosto."}];
+
+// tratamentos com filtro
+let cat="Todos";
+const cats=["Todos",...new Set(T.map(t=>t.c))];
+function renderT(){
+  $("chips").innerHTML="";cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.className=c==cat?"on":"";b.onclick=()=>{cat=c;renderT()};$("chips").append(b)});
+  $("trat").innerHTML=T.filter(t=>cat=="Todos"||t.c==cat).map(t=>`<div class="card"><div class="i">${t.i}</div><h3>${t.n}</h3><p>${t.d}</p><div class="pr">a partir de ${brl(t.p)}</div></div>`).join("");
+}
+renderT();
+
+// simulador
+$("sim").innerHTML=T.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t.i} ${t.n}</span><b>${brl(t.p)}</b></label>`).join("")+
+ `<div class="simt"><div>Total estimado<small id="simd"></small></div><span id="simv">R$ 0,00</span></div><a class="btn" href="#agendar" style="display:block;text-align:center;margin-top:16px">Quero esse pacote</a>`;
+function sim(){const sel=[...document.querySelectorAll("#sim input:checked")].map(c=>T[c.dataset.i]);
+  const s=sel.reduce((a,t)=>a+t.p,0),d=sel.length>=3?s*.1:0;
+  $("simv").textContent=brl(s-d);$("simd").textContent=d?`Desconto de ${brl(d)} aplicado`:sel.length?"Adicione mais "+(3-sel.length)+" para ganhar 10%":"";
+  $("s").value=sel.length?sel.map(t=>t.n).join(" + "):$("s").options[0].value;
+  if(sel.length){const v=sel.map(t=>t.n).join(" + ");if(![...$("s").options].some(o=>o.value==v))$("s").add(new Option(v,v));$("s").value=v}}
+document.querySelectorAll("#sim input").forEach(c=>c.onchange=sim);
+T.forEach(t=>$("s").add(new Option(t.n,t.n)));$("s").add(new Option("Ainda não sei","Ainda não sei"));
+
+// carrossel
+const D=[["Atendimento atencioso e a pele mudou muito em poucas sessões.","Cliente A."],["Ambiente acolhedor e tudo explicado antes de começar.","Cliente B."],["Marquei pelo WhatsApp em um minuto. Super prático.","Cliente C."]];
+let ci=0,timer;
+function car(i){ci=i;$("car").innerHTML=`<blockquote>“${D[i][0]}”<small>${D[i][1]}</small></blockquote>`;
+  $("dots").innerHTML="";D.forEach((_,k)=>{const b=document.createElement("button");b.className=k==i?"on":"";b.setAttribute("aria-label","Depoimento "+(k+1));b.onclick=()=>{car(k);clearInterval(timer);timer=setInterval(()=>car((ci+1)%D.length),6000)};$("dots").append(b)})}
+car(0);timer=setInterval(()=>car((ci+1)%D.length),6000);
+
+// agenda: data + horários (alguns indisponíveis, determinísticos pela data)
+const dt=$("d"),hoje=new Date();hoje.setHours(0,0,0,0);
+const iso=d=>d.toISOString().slice(0,10);
+const min=new Date(hoje);min.setDate(min.getDate()+1);dt.min=iso(min);
+const max=new Date(hoje);max.setDate(max.getDate()+60);dt.max=iso(max);
+let slot="";
+const HORAS=["09:00","10:00","11:00","14:00","15:00","16:00","17:00","18:00"];
+dt.onchange=()=>{slot="";const d=new Date(dt.value+"T12:00");const err=dt.nextElementSibling;
+  if(!dt.value||d.getDay()==0){dt.classList.add("er");err.style.display="block";$("slotsBox").style.display="none";if(d.getDay()==0)dt.value="";return}
+  dt.classList.remove("er");err.style.display="none";$("slotsBox").style.display="block";
+  const seed=d.getDate()+d.getMonth();
+  $("slots").innerHTML="";HORAS.forEach((h,i)=>{const b=document.createElement("button");b.type="button";b.textContent=h;
+    b.disabled=(seed*7+i*3)%5==0||(d.getDay()==6&&i>4);
+    b.onclick=()=>{slot=h;[...$("slots").children].forEach(x=>x.classList.toggle("on",x==b));$("slotErr").style.display="none"};$("slots").append(b)})};
+
+// máscara + envio
+$("t").oninput=e=>{let v=e.target.value.replace(/\D/g,"").slice(0,11);v=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length>10?7:6)}-${v.slice(v.length>10?7:6)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v;e.target.value=v};
+$("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
+  const chk=(el,c)=>{el.classList.toggle("er",!c);el.nextElementSibling.style.display=c?"none":"block";if(!c)ok=false};
+  chk($("n"),$("n").value.trim().length>1);chk($("t"),$("t").value.replace(/\D/g,"").length>=10);chk(dt,!!dt.value);
+  if(dt.value&&!slot){$("slotErr").style.display="block";ok=false}
+  if(!ok)return;
+  const [y,m,d]=dt.value.split("-");
+  const msg=`Olá! Quero agendar uma avaliação gratuita.\nNome: ${$("n").value.trim()}\nWhatsApp: ${$("t").value}\nInteresse: ${$("s").value}\nData: ${d}/${m}/${y} às ${slot}`;
+  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank")});
+
+// contadores, reveal e menu ativo
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");io.unobserve(en.target)}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+const co=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;co.unobserve(en.target);
+  document.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n;let c=0;const st=Math.max(1,Math.round(n/40));const iv=setInterval(()=>{c=Math.min(n,c+st);b.textContent=c+b.dataset.s;if(c>=n)clearInterval(iv)},30)})}),{threshold:.4});
+co.observe(document.querySelector(".stats"));
+const links=[...document.querySelectorAll(".lk a")];
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")=="#"+en.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));s&&so.observe(s)});
 </script>
 </body>
 </html>
