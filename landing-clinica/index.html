@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Aura — Estética e Bem-estar (demo)</title>
+<meta name="description" content="Tratamentos faciais e corporais com avaliação gratuita. Agende pelo WhatsApp.">
+<style>
+:root{--rose:#b5547a;--rose-d:#8c3a5c;--sand:#fbf3ee;--ink:#2d2230;--mut:#6f6073;--line:#ecdde3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fff;line-height:1.55}
+.sans,button,input,select,nav,.btn,small{font-family:system-ui,Segoe UI,Roboto,sans-serif}
+.demo{background:var(--ink);color:#f3d9e4;font:.75rem system-ui;text-align:center;padding:5px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;position:sticky;top:0;background:#fffe;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
+nav b{font-size:1.4rem;color:var(--rose-d)}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:.95rem}
+.btn{display:inline-block;background:var(--rose);color:#fff;padding:14px 26px;border-radius:99px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--rose-d)}
+.btn.o{background:transparent;color:var(--rose-d);border:2px solid var(--rose)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 5vw;background:linear-gradient(135deg,var(--sand),#f7e4ec)}
+.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin-bottom:16px}
+.hero p{color:var(--mut);font-size:1.15rem;margin-bottom:26px;max-width:46ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.art{aspect-ratio:1/1.05;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 30% 25%,#f7c9d9,#b5547a 70%);display:grid;place-items:center;font-size:7rem;box-shadow:0 30px 60px #b5547a40}
+section{padding:70px 5vw}
+h2{font-size:2rem;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:38px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:1100px;margin:auto}
+.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff}
+.card .i{font-size:2rem}.card h3{margin:10px 0 6px}.card p{color:var(--mut);font-size:.95rem}
+.card .pr{margin-top:12px;color:var(--rose-d);font:600 .95rem system-ui}
+.alt{background:var(--sand)}
+.steps{counter-reset:s}.steps .card{position:relative;padding-top:44px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:24px;background:var(--rose);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 1rem system-ui}
+.dep{font-style:italic}.dep small{display:block;margin-top:10px;font-style:normal;color:var(--rose-d);font-weight:600}
+.form{max-width:520px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+label{display:block;font:.85rem system-ui;margin-top:14px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:1rem system-ui;margin-top:5px}
+.form .btn{width:100%;margin-top:20px}
+details{max-width:720px;margin:0 auto 10px;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#fff}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mut);margin-top:8px}
+footer{background:var(--ink);color:#d9c9de;text-align:center;padding:32px 5vw;font:.9rem system-ui}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;text-decoration:none;box-shadow:0 6px 18px #0004;z-index:20}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:44px 5vw}.art{max-width:300px;margin:auto;font-size:5rem}nav a{display:none}}
+</style>
+</head>
+<body>
+<div class="demo">Projeto de demonstração — clínica e dados fictícios</div>
+<nav><b>Aura</b><div><a href="#tratamentos">Tratamentos</a><a href="#como">Como funciona</a><a href="#depoimentos">Depoimentos</a><a href="#faq">Dúvidas</a><a class="btn" href="#agendar" style="padding:10px 20px;color:#fff;margin-left:22px">Agendar</a></div></nav>
+
+<header class="hero">
+  <div>
+    <h1>Cuide da sua pele com quem entende de você.</h1>
+    <p>Tratamentos faciais e corporais personalizados, com avaliação gratuita e plano sob medida para o seu objetivo.</p>
+    <div class="cta"><a class="btn" href="#agendar">Agendar avaliação gratuita</a><a class="btn o" href="#tratamentos">Ver tratamentos</a></div>
+  </div>
+  <div class="art" aria-hidden="true">🌸</div>
+</header>
+
+<section id="tratamentos">
+  <h2>Nossos tratamentos</h2><p class="sub">Protocolos individuais, feitos por profissionais habilitados.</p>
+  <div class="grid">
+    <div class="card"><div class="i">✨</div><h3>Limpeza de pele profunda</h3><p>Remove impurezas, controla a oleosidade e devolve o viço.</p><div class="pr">a partir de R$ 120</div></div>
+    <div class="card"><div class="i">💧</div><h3>Peeling e hidratação</h3><p>Renovação celular com hidratação intensa para manchas e textura.</p><div class="pr">a partir de R$ 180</div></div>
+    <div class="card"><div class="i">💆</div><h3>Drenagem linfática</h3><p>Reduz inchaço e retenção, com sensação imediata de leveza.</p><div class="pr">a partir de R$ 110</div></div>
+    <div class="card"><div class="i">⚡</div><h3>Tratamentos corporais</h3><p>Protocolos para flacidez, gordura localizada e celulite.</p><div class="pr">a partir de R$ 150</div></div>
+  </div>
+</section>
+
+<section id="como" class="alt">
+  <h2>Como funciona</h2><p class="sub">Simples do primeiro contato ao resultado.</p>
+  <div class="grid steps">
+    <div class="card"><h3>Agende</h3><p>Escolha o melhor dia e horário pelo formulário ou WhatsApp.</p></div>
+    <div class="card"><h3>Avaliação gratuita</h3><p>Analisamos sua pele e seus objetivos, sem compromisso.</p></div>
+    <div class="card"><h3>Plano sob medida</h3><p>Você recebe um protocolo com número de sessões e valores claros.</p></div>
+  </div>
+</section>
+
+<section id="depoimentos">
+  <h2>Quem já passou por aqui</h2><p class="sub">Depoimentos fictícios, apenas para a demonstração do layout.</p>
+  <div class="grid">
+    <div class="card dep">“Atendimento atencioso e a pele mudou muito em poucas sessões.”<small>Cliente A.</small></div>
+    <div class="card dep">“Ambiente acolhedor e tudo explicado antes de começar.”<small>Cliente B.</small></div>
+    <div class="card dep">“Marquei pelo WhatsApp em um minuto. Super prático.”<small>Cliente C.</small></div>
+  </div>
+</section>
+
+<section id="agendar" class="alt">
+  <h2>Agende sua avaliação gratuita</h2><p class="sub">Preencha e continuamos a conversa pelo WhatsApp.</p>
+  <form class="form" id="f">
+    <label>Seu nome<input id="n" required></label>
+    <label>Telefone / WhatsApp<input id="t" type="tel" required placeholder="(32) 90000-0000"></label>
+    <label>Tratamento de interesse<select id="s"><option>Limpeza de pele profunda</option><option>Peeling e hidratação</option><option>Drenagem linfática</option><option>Tratamentos corporais</option><option>Ainda não sei</option></select></label>
+    <label>Melhor período<select id="p"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+    <button class="btn" type="submit">Agendar pelo WhatsApp</button>
+  </form>
+</section>
+
+<section id="faq">
+  <h2>Dúvidas frequentes</h2><p class="sub">&nbsp;</p>
+  <details><summary>A avaliação realmente é gratuita?</summary><p>Sim. Você conhece a clínica, tira dúvidas e recebe uma proposta sem compromisso.</p></details>
+  <details><summary>Quantas sessões são necessárias?</summary><p>Depende do objetivo e da sua pele. O número é definido na avaliação.</p></details>
+  <details><summary>Quais formas de pagamento?</summary><p>Pix, cartão em até 6x e dinheiro.</p></details>
+  <details><summary>Preciso de preparo antes da sessão?</summary><p>Orientamos cada caso no agendamento, conforme o procedimento.</p></details>
+</section>
+
+<footer>Clínica Aura · Rua Exemplo, 123 — Centro · Seg a Sáb, 9h às 19h<br>Página de demonstração — não representa uma clínica real.</footer>
+<a class="wa" href="https://wa.me/5532999999999" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+const WHATS="5532999999999"; // fictício — trocar pelo número da clínica
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();
+  const g=id=>document.getElementById(id).value.trim();
+  const m=`Olá! Quero agendar uma avaliação gratuita.\nNome: ${g("n")}\nTelefone: ${g("t")}\nTratamento: ${g("s")}\nPeríodo: ${g("p")}`;
+  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(m),"_blank")});
+</script>
+</body>
+</html>

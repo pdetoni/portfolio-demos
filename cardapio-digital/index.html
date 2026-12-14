@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger do Zé — Cardápio Digital (demo)</title>
+<style>
+:root{--bg:#fff8f0;--ink:#2b1d14;--brand:#d9480f;--brand-d:#a83608;--card:#fff;--line:#f0dfd0;--ok:#2f9e44}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:90px}
+header{background:var(--brand);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{font-size:1.6rem}header p{opacity:.9;font-size:.9rem;margin-top:4px}
+.demo{background:#2b1d14;color:#ffd8a8;font-size:.75rem;text-align:center;padding:5px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:99px;cursor:pointer;font-size:.9rem}
+nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{max-width:720px;margin:auto;padding:8px 16px}
+h2{margin:18px 0 8px;font-size:1.15rem}
+.item{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;align-items:center}
+.emoji{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:#fff1e0;border-radius:12px;flex:none}
+.item div.t{flex:1}.item b{display:block}.item small{color:#7a6a5d}
+.price{font-weight:700;color:var(--brand-d);margin-top:4px}
+.add{border:0;background:var(--brand);color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center}
+.bar button{width:100%;max-width:688px;border:0;background:var(--ok);color:#fff;padding:14px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+.bar button:disabled{background:#bbb}
+dialog{border:0;border-radius:16px;max-width:460px;width:calc(100% - 24px);padding:18px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#0008}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.q button{border:1px solid var(--line);background:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer}
+.q span{display:inline-block;min-width:22px;text-align:center}
+label{display:block;font-size:.85rem;margin-top:10px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px}
+.tot{font-size:1.1rem;font-weight:700;text-align:right;margin:12px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;padding:12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;min-width:120px}
+.wa{background:var(--ok);color:#fff}.pr{background:#fff;border:1px solid var(--line)!important}.x{background:#eee}
+#cupom{display:none}
+@media print{body>*:not(#cupom){display:none!important}#cupom{display:block;font:13px monospace;width:72mm;color:#000}}
+</style>
+</head>
+<body>
+<div class="demo">Projeto de demonstração — dados fictícios</div>
+<header><h1>🍔 Burger do Zé</h1><p>Aberto todos os dias · 18h às 23h30 · Peça pelo celular</p></header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<div class="bar"><button id="open" disabled>Ver pedido</button></div>
+
+<dialog id="dlg">
+  <h3>Seu pedido</h3>
+  <div id="lines"></div>
+  <div class="tot" id="total"></div>
+  <label>Nome<input id="nome" placeholder="Seu nome"></label>
+  <label>Tipo<select id="tipo"><option>Retirada</option><option>Entrega</option></select></label>
+  <label id="endL" style="display:none">Endereço<input id="end" placeholder="Rua, número, bairro"></label>
+  <label>Pagamento<select id="pag"><option>Pix</option><option>Cartão (na entrega)</option><option>Dinheiro</option></select></label>
+  <label>Observações<textarea id="obs" rows="2" placeholder="Ex.: sem cebola"></textarea></label>
+  <div class="actions" style="margin-top:14px">
+    <button class="wa" id="send">Enviar pelo WhatsApp</button>
+    <button class="pr" id="print">Imprimir cupom</button>
+    <button class="x" id="close">Voltar</button>
+  </div>
+</dialog>
+<pre id="cupom"></pre>
+
+<script>
+const WHATS="5532999999999"; // número fictício — trocar pelo da lanchonete
+const DATA=[
+ {c:"Lanches",i:[
+  {id:1,n:"X-Burger",d:"Pão brioche, burger 150g, queijo e molho da casa",p:24,e:"🍔"},
+  {id:2,n:"X-Bacon",d:"Burger 150g, queijo, bacon crocante e cebola caramelizada",p:29,e:"🥓"},
+  {id:3,n:"X-Frango",d:"Filé de frango empanado, alface, tomate e maionese",p:26,e:"🐔"}]},
+ {c:"Porções",i:[
+  {id:4,n:"Batata frita",d:"Porção média, crocante",p:18,e:"🍟"},
+  {id:5,n:"Anéis de cebola",d:"Porção com 10 unidades",p:20,e:"🧅"}]},
+ {c:"Bebidas",i:[
+  {id:6,n:"Refrigerante lata",d:"350 ml",p:6,e:"🥤"},
+  {id:7,n:"Suco natural",d:"Laranja ou maracujá, 400 ml",p:9,e:"🍊"},
+  {id:8,n:"Água",d:"500 ml",p:4,e:"💧"}]}
+];
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const cart={};
+const menu=document.getElementById("menu"),nav=document.getElementById("nav");
+DATA.forEach((g,gi)=>{
+  const b=document.createElement("button");b.textContent=g.c;b.onclick=()=>document.getElementById("g"+gi).scrollIntoView({behavior:"smooth",block:"start"});nav.append(b);
+  const h=document.createElement("h2");h.id="g"+gi;h.textContent=g.c;h.style.scrollMarginTop="64px";menu.append(h);
+  g.i.forEach(it=>{const d=document.createElement("div");d.className="item";
+    d.innerHTML=`<div class="emoji">${it.e}</div><div class="t"><b>${it.n}</b><small>${it.d}</small><div class="price">${brl(it.p)}</div></div><button class="add" aria-label="Adicionar ${it.n}">+</button>`;
+    d.querySelector("button").onclick=()=>{cart[it.id]=(cart[it.id]||0)+1;upd()};menu.append(d)});
+});
+const all=DATA.flatMap(g=>g.i);
+const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+all.find(x=>x.id==id).p*q,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function upd(){const o=document.getElementById("open");o.disabled=!count();o.textContent=count()?`Ver pedido (${count()}) · ${brl(total())}`:"Ver pedido";render()}
+function render(){const L=document.getElementById("lines");L.innerHTML="";
+  Object.entries(cart).forEach(([id,q])=>{const it=all.find(x=>x.id==id);const r=document.createElement("div");r.className="row";
+    r.innerHTML=`<span>${it.n}<br><small>${brl(it.p)}</small></span><span class="q"><button>−</button><span>${q}</span><button>+</button></span>`;
+    const [m,p]=r.querySelectorAll("button");m.onclick=()=>{if(--cart[id]<=0)delete cart[id];upd();if(!count())dlg.close()};p.onclick=()=>{cart[id]++;upd()};L.append(r)});
+  document.getElementById("total").textContent="Total: "+brl(total())}
+const dlg=document.getElementById("dlg");
+document.getElementById("open").onclick=()=>{render();dlg.showModal()};
+document.getElementById("close").onclick=()=>dlg.close();
+document.getElementById("tipo").onchange=e=>document.getElementById("endL").style.display=e.target.value=="Entrega"?"block":"none";
+function texto(){const v=id=>document.getElementById(id).value.trim();
+  const l=Object.entries(cart).map(([id,q])=>{const it=all.find(x=>x.id==id);return `${q}x ${it.n} — ${brl(it.p*q)}`});
+  return `*Novo pedido — Burger do Zé*\n\n${l.join("\n")}\n\n*Total: ${brl(total())}*\nCliente: ${v("nome")||"-"}\n${v("tipo")}${v("tipo")=="Entrega"?": "+(v("end")||"-"):""}\nPagamento: ${v("pag")}${v("obs")?"\nObs.: "+v("obs"):""}`}
+document.getElementById("send").onclick=()=>{if(!document.getElementById("nome").value.trim())return alert("Informe seu nome.");
+  window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto()),"_blank")};
+document.getElementById("print").onclick=()=>{document.getElementById("cupom").textContent="BURGER DO ZE\n"+new Date().toLocaleString("pt-BR")+"\n--------------------------\n"+texto().replace(/\*/g,"");print()};
+</script>
+</body>
+</html>
